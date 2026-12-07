@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Record — VeriTag</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">V</span> VeriTag
+  </a>
+
+  <a class="back-link" href="index.html">
+    Create a record ↗
+  </a>
+</header>
+
+<main class="verify-shell">
+
+  <section class="verify-card panel">
+
+    <div class="verify-symbol" id="verifySymbol">⌕</div>
+
+    <p class="section-kicker">
+      VERITAG · RECORD LOOKUP
+    </p>
+
+    <h1 id="verifyTitle">
+      Checking record...
+    </h1>
+
+    <p class="verify-intro" id="verifyMessage">
+      Connecting to database.
+    </p>
+
+    <div class="loader" id="loader"></div>
+
+    <div class="details-list" id="detailsList" hidden></div>
+
+    <div class="verify-footnote" id="verifyFootnote" hidden>
+      This page displays information returned by the
+      connected SheetDB API. It does not independently
+      authenticate the person or validate source documents.
+    </div>
+
+    <a class="button button-secondary full-button" href="index.html">
+      Go to VeriTag
+    </a>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+
+  <span>© <span id="year"></span> VeriTag</span>
+
+  <a href="https://github.com/your-username/veritag">
+    View source on GitHub ↗
+  </a>
+
+</footer>
+
+<script src="verify.js"></script>
+
+</body>
+</html>
