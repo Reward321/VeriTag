@@ -1,5 +1,5 @@
 
-const SHEETDB_API = "PASTE_YOUR_SHEETDB_API_URL_HERE";
+const SHEETDB_API = "https://sheetdb.io/api/v1/0h1eo0rbdc8iu";
 
 const title = document.getElementById("verifyTitle");
 const message = document.getElementById("verifyMessage");
