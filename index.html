@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>VeriTag — Digital Record</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">V</span> VeriTag
+  </a>
+  <span class="top-note">QR-powered record verification</span>
+</header>
+
+<main class="shell">
+
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="pulse"></span>
+      SIMPLE. SEARCHABLE. VERIFIABLE.
+    </div>
+
+    <h1>
+      Give every record<br>
+      <span class="gradient-text">a way to be verified.</span>
+    </h1>
+
+    <p class="hero-copy">
+      Create a record, save it to Google Sheets,
+      and generate a QR code for verification.
+    </p>
+  </section>
+
+  <section class="content-grid">
+
+    <article class="panel form-panel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker">NEW RECORD</p>
+          <h2>Enter details</h2>
+        </div>
+        <span class="step-pill">01 / 02</span>
+      </div>
+
+      <form id="recordForm">
+
+        <label for="full_name">Full name *</label>
+        <input
+          id="full_name"
+          name="full_name"
+          type="text"
+          placeholder="Enter full name"
+          required
+        >
+
+        <label for="email">Email address *</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="name@example.com"
+          required
+        >
+
+        <p class="field-hint">
+          Each email address can register once.
+        </p>
+
+        <label for="phone">Phone number</label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          placeholder="Optional"
+        >
+
+        <label for="record_type">Record type</label>
+        <select id="record_type" name="record_type">
+          <option value="General">General</option>
+          <option value="Membership">Membership</option>
+          <option value="Certificate">Certificate</option>
+          <option value="Event">Event</option>
+        </select>
+
+        <label for="notes">Additional details</label>
+        <textarea
+          id="notes"
+          name="notes"
+          rows="3"
+          placeholder="Optional details..."
+        ></textarea>
+
+        <label class="consent-row">
+          <input type="checkbox" id="consent" required>
+          <span>
+            I confirm that I have permission to submit these
+            details and understand they will be stored in Google Sheets.
+          </span>
+        </label>
+
+        <button
+          class="button button-primary"
+          id="submitBtn"
+          type="submit"
+        >
+          <span>Save record &amp; generate QR</span>
+          <span>↗</span>
+        </button>
+
+        <p
+          class="form-status"
+          id="formStatus"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </form>
+    </article>
+
+    <aside class="panel result-panel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker">YOUR QR CODE</p>
+          <h2>Verification pass</h2>
+        </div>
+        <span class="status-dot">READY</span>
+      </div>
+
+      <div class="qr-stage">
+
+        <div class="qr-placeholder" id="qrPlaceholder">
+          <div class="qr-icon">▦</div>
+          <strong>Your QR code appears here</strong>
+          <span>
+            Submit a record to create its verification link.
+          </span>
+        </div>
+
+        <div id="qrcode"></div>
+
+      </div>
+
+      <div class="record-result" id="recordResult" hidden>
+
+        <div class="success-line">
+          <span>✓</span> Record saved
+        </div>
+
+        <p class="result-name" id="resultName"></p>
+        <p class="result-id" id="resultId"></p>
+
+        <a
+          class="button button-secondary"
+          id="verifyLink"
+          href="#"
+          target="_blank"
+        >
+          Open verification page ↗
+        </a>
+
+        <button class="text-button" id="downloadQr" type="button">
+          Download QR image
+        </button>
+
+      </div>
+
+      <div class="privacy-note">
+        <span class="lock-icon">⌑</span>
+        <p>
+          <strong>Keep it appropriate.</strong>
+          Do not submit passwords, government ID numbers,
+          financial details, or sensitive personal information.
+        </p>
+      </div>
+
+    </aside>
+
+  </section>
+
+  <section class="disclaimer">
+    <strong>Disclaimer</strong>
+    <p>
+      VeriTag is a demonstration record and QR verification tool.
+      A QR code only links to information stored in the connected
+      database. It does not independently prove identity,
+      ownership, authenticity, or legal validity. Anyone with
+      access to a verification link may be able to view the
+      displayed record. Obtain consent before submitting another
+      person's details.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© <span id="year"></span> VeriTag</span>
+
+  <a
+    href="https://github.com/your-username/veritag"
+    target="_blank"
+  >
+    View source on GitHub ↗
+  </a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
